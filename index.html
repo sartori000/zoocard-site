@@ -17,10 +17,10 @@
        celular pelo Wi-Fi demora), a pagina aparecia "crua" e branca. Este pedaco ja vem
        no HTML: fundo verde e so a tela de carregamento, ate o main.ts marcar estilo-pronto. -->
   <style>html,body{background:#0f2b23;margin:0}html:not(.estilo-pronto) body>:not(#carregando){display:none!important}#carregando{z-index:50;background:#0f2b23;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:Fredoka,system-ui,sans-serif;display:flex;position:fixed;inset:0}#carregando .logo{width:min(68vw,260px);height:auto;margin-bottom:6px}#carregando p{color:#b9c9b8;margin:0 0 8px;font-weight:600}#carregando .progresso{box-sizing:border-box;background:#1d4a3a;border:2px solid #2f6b52;width:180px;height:12px;padding:2px}#carregando .progresso span{background:#f5c43b;width:8%;height:100%;display:block}</style>
-  <script type="module" crossorigin src="./assets/app-CStNrehN.js"></script>
+  <script type="module" crossorigin src="./assets/app-L2uud6O-.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="modulepreload" crossorigin href="./assets/codigos-CR5JflIn.js">
-  <link rel="stylesheet" crossorigin href="./assets/app-Bd0jnY-s.css">
+  <link rel="modulepreload" crossorigin href="./assets/codigos-D3hU5kuo.js">
+  <link rel="stylesheet" crossorigin href="./assets/app-BbIzbLf2.css">
   <link rel="stylesheet" crossorigin href="./assets/componentes-Z2pe2LAf.css">
 </head>
 <body>
@@ -39,6 +39,8 @@
       </div>
       <!-- visitantes que passam na frente das placas dos recintos -->
       <canvas id="tela-mapa-frente"></canvas>
+      <!-- copia das moedas que estao na frente de um visitante (o canvas de cima fica por cima de #moedas) -->
+      <div id="moedas-frente"></div>
       <div id="decor-frente"></div>
       <div id="entrada" class="placa placa--madeira">Entrada</div>
     </div>
@@ -90,24 +92,22 @@
       <p class="aviso-adulto" hidden>Peça ajuda a um adulto para assinar · Cancele quando quiser</p>
       <div class="lista-melhorias corpo-rolagem"></div>
       <div class="lista-vip corpo-rolagem" hidden>
-        <article class="plano plano-pro">
-          <div class="cabeca-plano">
-            <span class="icone-plano"><img src="./ui/icone-plano-pro.svg" alt="" /></span>
-            <div><h2>PRO</h2><p>Para crescer mais rápido</p></div>
-            <div class="preco-plano"><b>R$ 9,90</b><small>por mês</small></div>
-          </div>
-          <ul><li><img class="visto" src="./ui/visto.svg" alt="" />Moedas extras todo dia</li><li><img class="visto" src="./ui/visto.svg" alt="" />2x mais visitantes</li></ul>
-          <button class="botao3d botao3d--azul assinar" data-plano="Pro">ASSINAR PRO</button>
-        </article>
-        <article class="plano plano-premium">
-          <span class="selo-plano">MAIS COMPLETO</span>
+        <article class="plano plano-clube">
           <div class="cabeca-plano">
             <span class="icone-plano"><img src="./ui/icone-plano-premium.svg" alt="" /></span>
-            <div><h2>PREMIUM</h2><p>Tudo do Pro e muito mais</p></div>
-            <div class="preco-plano"><b>R$ 24,90</b><small>por mês</small></div>
+            <div><h2>CLUBE DO EXPLORADOR</h2><p>Jogue e ajude o zoológico de verdade</p></div>
+            <div class="preco-plano"><b>R$ 9,90</b><small>por mês</small></div>
           </div>
-          <ul><li><img class="visto" src="./ui/visto.svg" alt="" />3x mais moedas</li><li><img class="visto" src="./ui/visto.svg" alt="" />2x mais visitantes</li><li><img class="visto" src="./ui/visto.svg" alt="" />Personalize os habitats</li><li><img class="visto" src="./ui/visto.svg" alt="" />Transforme 1 carta comum em holográfica</li></ul>
-          <button class="botao3d assinar" data-plano="Premium">ASSINAR PREMIUM</button>
+          <ul>
+            <li><img class="visto" src="./ui/visto.svg" alt="" />Moedas extras todo dia</li>
+            <li><img class="visto" src="./ui/visto.svg" alt="" />2x mais visitantes</li>
+            <li><img class="visto" src="./ui/visto.svg" alt="" />1 pacote de cartas grátis por mês no zoológico</li>
+          </ul>
+          <p class="nota-clube">O dinheiro da assinatura ajuda a cuidar dos animais do zoológico.</p>
+          <button class="botao3d assinar"><img src="./ui/coroa-vip.svg" alt="" /><span>ASSINAR POR R$ 9,90</span></button>
+          <p class="clube-ativo" hidden>Você é do Clube! Mostre seu QR no zoológico para pegar o pacote do mês.</p>
+          <button class="botao3d botao3d--azul ver-qr-clube" hidden>MEU QR DO ZOO</button>
+          <button class="cancelar-clube" hidden>Cancelar assinatura</button>
         </article>
       </div>
     </div>
@@ -175,11 +175,11 @@
   <!-- construir um recinto em obra -->
   <div id="janela-obra" class="fundo-janela" hidden>
     <div class="janela janela--obra">
-      <span class="botao3d titulo-janela">CONSTRUIR RECINTO</span>
+      <span class="botao3d titulo-janela">RECINTO VAZIO</span>
       <button class="botao-fechar" data-fechar aria-label="Fechar"></button>
       <div class="janela-dentro">
         <div class="janela-creme">
-          <img class="previa-obra" src="./ui/recinto-vazio.svg" alt="" />
+          <img class="previa-obra" src="./ui/recinto-obra.svg" alt="" />
           <p class="texto-obra"></p>
         </div>
       </div>
